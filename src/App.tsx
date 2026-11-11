@@ -1,199 +1,160 @@
-import type { ReactNode } from 'react'
-import { Button } from '@/ui/Button'
+import { Button } from '@/components/ui/Button'
 import { Logo } from '@/components/Logo'
+import { LanguageProvider, useI18n } from '@/i18n/LanguageContext'
+import type { Language } from '@/i18n/language'
 
-const palette = [
-  {
-    name: 'Deep Teal',
-    hex: '#0A4969',
-    swatch: 'bg-deep-teal',
-    role: 'Primary brand color — headers, links, primary buttons.',
-  },
-  {
-    name: 'Teal Dark',
-    hex: '#083951',
-    swatch: 'bg-teal-dark',
-    role: 'Hover shade for deep teal surfaces.',
-  },
-  {
-    name: 'Forest Green',
-    hex: '#234B3B',
-    swatch: 'bg-forest-green',
-    role: 'The DARAJA wordmark and supporting accents.',
-  },
-  {
-    name: 'Terracotta',
-    hex: '#C87558',
-    swatch: 'bg-terracotta',
-    role: 'Warm Kenyan-earth accent for large decorative shapes.',
-  },
-  {
-    name: 'Terra Dark',
-    hex: '#9C5238',
-    swatch: 'bg-terra-dark',
-    role: 'Accessible terracotta — accent buttons and small text.',
-  },
-  {
-    name: 'Terra Deep',
-    hex: '#7E3F2B',
-    swatch: 'bg-terra-deep',
-    role: 'Hover shade for terracotta surfaces.',
-  },
-  {
-    name: 'Ivory',
-    hex: '#F7F3E9',
-    swatch: 'bg-ivory',
-    role: 'The default page background.',
-  },
-  {
-    name: 'Sand',
-    hex: '#EDE5D4',
-    swatch: 'bg-sand',
-    role: 'Alternating sections and quiet cards.',
-  },
-  {
-    name: 'Ink',
-    hex: '#1B2B33',
-    swatch: 'bg-ink',
-    role: 'Headings and body text.',
-  },
-]
+const languageOptions: Language[] = ['en', 'sw']
 
-function SectionHeading({
-  kicker,
-  title,
-  children,
-}: {
-  kicker: string
-  title: string
-  children?: ReactNode
-}) {
+// Temporary switcher for testing — the permanent one arrives in the navbar.
+function LanguageSwitch() {
+  const { language, setLanguage } = useI18n()
   return (
-    <div className="max-w-2xl">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-terra-dark">{kicker}</p>
-      <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink">{title}</h2>
-      {children && <p className="mt-3 text-muted">{children}</p>}
+    <div className="inline-flex items-center rounded-full bg-ivory p-1 ring-1 ring-line">
+      {languageOptions.map((lang) => (
+        <button
+          key={lang}
+          type="button"
+          onClick={() => setLanguage(lang)}
+          title="Change language · Badilisha lugha"
+          className={
+            lang === language
+              ? 'cursor-pointer rounded-full bg-deep-teal px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white'
+              : 'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-muted transition-colors hover:text-deep-teal'
+          }
+        >
+          {lang === 'en' ? 'EN' : 'SW'}
+        </button>
+      ))}
     </div>
   )
 }
 
-export default function App() {
+function ShowcasePage() {
+  const { dict } = useI18n()
+  const s = dict.showcase
+
+  const palette = [
+    { name: 'deep-teal', hex: '#0A4969', className: 'bg-deep-teal', role: s.roleDeepTeal },
+    { name: 'teal-dark', hex: '#083951', className: 'bg-teal-dark', role: s.roleTealDark },
+    { name: 'forest-green', hex: '#234B3B', className: 'bg-forest-green', role: s.roleForest },
+    { name: 'terracotta', hex: '#C87558', className: 'bg-terracotta', role: s.roleTerracotta },
+    { name: 'terra-dark', hex: '#9C5238', className: 'bg-terra-dark', role: s.roleTerraDark },
+    { name: 'ivory', hex: '#F7F3E9', className: 'bg-ivory', role: s.roleIvory },
+    { name: 'sand', hex: '#EDE5D4', className: 'bg-sand', role: s.roleSand },
+    { name: 'ink', hex: '#1B2B33', className: 'bg-ink', role: s.roleInk },
+    { name: 'muted', hex: '#4E626B', className: 'bg-muted', role: s.roleMuted },
+  ]
+
   return (
-    <main className="mx-auto max-w-6xl space-y-24 px-6 py-16 sm:py-20">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-12 sm:px-8">
       {/* Brand lockup */}
-      <section className="animate-fade-up">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-terra-dark">
-          Stage 2 · Design system
-        </p>
-        <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
-          The DARAJA design system
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted">
-          One shared vocabulary of color, type, spacing and motion. Every screen we build
-          from here on — the homepage, the Learn library, Ask Daraja — will be assembled
-          only from the pieces on this page.
-        </p>
-        <div className="mt-10 flex flex-wrap items-end gap-x-12 gap-y-6 rounded-3xl bg-white p-8 shadow-soft ring-1 ring-line">
-          <Logo size="lg" withTagline />
-          <Logo size="md" withTagline />
-          <Logo size="sm" withTagline />
+      <header className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-white p-8 ring-1 ring-line sm:flex-row sm:items-center sm:p-10">
+        <Logo size="lg" withTagline tagline={dict.brand.tagline} />
+        <div className="flex flex-col items-start gap-2 sm:items-end">
+          <LanguageSwitch />
+          <p className="max-w-[260px] text-xs text-muted">{s.tempSwitchNote}</p>
+        </div>
+      </header>
+
+      {/* Typography scale */}
+      <section className="rounded-3xl bg-white p-8 ring-1 ring-line sm:p-10">
+        <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
+          {s.typographyTitle}
+        </h2>
+        <div className="mt-6">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-terra-dark">
+            {s.eyebrow}
+          </p>
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+            {s.heroTitle}
+          </h1>
+          <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-deep-teal">
+            {s.heroSecond}
+          </h2>
+          <p className="mt-6 max-w-prose text-base leading-relaxed text-ink">
+            {s.bodyText}
+          </p>
+          <p className="mt-3 max-w-prose text-base leading-relaxed text-muted">
+            {s.mutedText}
+          </p>
         </div>
       </section>
 
       {/* Buttons */}
-      <section>
-        <SectionHeading kicker="Components" title="Buttons">
-          Four variants in three sizes. Hover each one, then press Tab to see the keyboard
-          focus ring — it should always be visible.
-        </SectionHeading>
-        <div className="mt-8 space-y-6 rounded-3xl bg-white p-8 shadow-soft ring-1 ring-line">
+      <section className="rounded-3xl bg-white p-8 ring-1 ring-line sm:p-10">
+        <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
+          {s.buttonsTitle}
+        </h2>
+        <div className="mt-6">
           <div className="flex flex-wrap items-center gap-4">
-            <Button variant="primary">Primary</Button>
-            <Button variant="accent">Accent</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="ghost">Ghost</Button>
+            <Button size="lg">{s.btnLg}</Button>
+            <Button>{s.btnMd}</Button>
+            <Button size="sm">{s.btnSm}</Button>
           </div>
-          <div className="flex flex-wrap items-center gap-4 border-t border-line pt-6">
-            <Button size="sm">Small</Button>
-            <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
-          </div>
-          <div className="flex flex-wrap items-center gap-4 border-t border-line pt-6">
-            <Button asChild variant="secondary">
-              <a href="#palette">I am really a link</a>
+          <div className="mt-5 flex flex-wrap items-center gap-4">
+            <Button variant="accent">{s.btnAccent}</Button>
+            <Button variant="secondary" asChild>
+              <a href="#palette">{s.btnSecondary}</a>
             </Button>
-            <Button disabled>Disabled</Button>
+            <Button variant="ghost">{s.btnGhost}</Button>
+            <Button disabled>{s.btnDisabled}</Button>
           </div>
-        </div>
-      </section>
-
-      {/* Typography */}
-      <section>
-        <SectionHeading kicker="Typography" title="Manrope, one family for everything">
-          Manrope is a modern, highly readable sans-serif with warm geometric shapes. We
-          use weight — not a second font — to create hierarchy.
-        </SectionHeading>
-        <div className="mt-8 space-y-4 rounded-3xl bg-white p-8 shadow-soft ring-1 ring-line">
-          <p className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
-            Healthy smiles start with knowledge.
-          </p>
-          <p className="text-2xl font-bold text-ink">A section heading for the Learn library</p>
-          <p className="text-base text-ink">
-            Body text at 16px. DARAJA turns trusted oral-health guidance into simple,
-            friendly lessons that any Kenyan family can act on today.
-          </p>
-          <p className="text-sm text-muted">
-            Secondary text in muted slate — for captions, helper text and metadata.
-          </p>
+          <p className="mt-5 text-sm text-muted">{s.buttonsTip}</p>
         </div>
       </section>
 
       {/* Palette */}
-      <section id="palette">
-        <SectionHeading kicker="Color" title="The DARAJA palette">
-          Nine tokens. Ivory and Sand carry the page, teal and terracotta carry the brand,
-          Ink carries the words. Every text pairing here passes WCAG AA contrast.
-        </SectionHeading>
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="rounded-3xl bg-white p-8 ring-1 ring-line sm:p-10">
+        <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
+          {s.paletteTitle}
+        </h2>
+        <div id="palette" className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {palette.map((color) => (
             <div
               key={color.name}
-              className="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-line"
+              className="flex items-center gap-4 rounded-2xl bg-ivory/60 p-4 ring-1 ring-line"
             >
-              <div className={`h-24 ${color.swatch}`} />
-              <div className="p-5">
-                <p className="font-bold text-ink">{color.name}</p>
-                <p className="mt-0.5 text-sm font-semibold text-muted">{color.hex}</p>
-                <p className="mt-2 text-sm text-muted">{color.role}</p>
-              </div>
+              <span
+                className={`h-12 w-12 shrink-0 rounded-xl ring-1 ring-black/10 ${color.className}`}
+              />
+              <span className="text-sm">
+                <span className="block font-bold text-ink">{color.name}</span>
+                <span className="block text-muted">{color.hex}</span>
+                <span className="block text-xs text-muted">{color.role}</span>
+              </span>
             </div>
           ))}
         </div>
       </section>
 
       {/* Elevation */}
-      <section>
-        <SectionHeading kicker="Depth" title="Two levels of shadow">
-          Soft for resting cards, lift for elements that respond to the cursor. If
-          something needs more drama than this, it probably needs less.
-        </SectionHeading>
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div className="rounded-3xl bg-white p-8 shadow-soft ring-1 ring-line transition-transform hover:-translate-y-1">
-            <p className="font-bold text-ink">shadow-soft</p>
-            <p className="mt-2 text-sm text-muted">Cards, inputs and quiet containers.</p>
+      <section className="rounded-3xl bg-white p-8 ring-1 ring-line sm:p-10">
+        <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
+          {s.elevationTitle}
+        </h2>
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="rounded-2xl bg-white p-6 shadow-soft ring-1 ring-line">
+            <p className="font-bold text-ink">{s.softName}</p>
+            <p className="mt-1 text-sm text-muted">{s.softDesc}</p>
           </div>
-          <div className="rounded-3xl bg-white p-8 shadow-lift ring-1 ring-line transition-transform hover:-translate-y-1">
-            <p className="font-bold text-ink">shadow-lift</p>
-            <p className="mt-2 text-sm text-muted">Hovered cards and floating panels.</p>
+          <div className="rounded-2xl bg-white p-6 shadow-lift ring-1 ring-line">
+            <p className="font-bold text-ink">{s.liftName}</p>
+            <p className="mt-1 text-sm text-muted">{s.liftDesc}</p>
           </div>
         </div>
       </section>
 
-      {/* Footer note */}
-      <p className="border-t border-line pt-8 text-center text-sm text-muted">
-        This page is a temporary proof that every design token works. We will replace it
-        with the real homepage in a later stage.
-      </p>
-    </main>
+      <footer className="pb-4 text-center text-sm text-muted">{s.footer}</footer>
+    </div>
   )
 }
+
+function App() {
+  return (
+    <LanguageProvider>
+      <ShowcasePage />
+    </LanguageProvider>
+  )
+}
+
+export default App
