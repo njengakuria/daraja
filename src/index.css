@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* DARAJA brand palette */
+  --color-deep-teal: #0A4969;
+  --color-forest-green: #234B3B;
+  --color-terracotta: #C87558;
+  --color-ivory: #F7F3E9;
+}
+
+body {
+  @apply bg-ivory font-sans text-slate-800 antialiased;
+}
