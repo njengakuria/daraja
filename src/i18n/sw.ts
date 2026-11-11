@@ -8,10 +8,42 @@ export const sw: Dictionary = {
   brand: {
     tagline: 'Kuunganisha pengo kuelekea afya bora ya meno',
   },
+  pages: {
+    home: 'Mwanzo',
+    learn: 'Kujifunza',
+    ask: 'Uliza Daraja',
+    find: 'Tafuta Daktari wa Meno',
+    about: 'Kuhusu Sisi',
+    faqs: 'Maswali',
+    contact: 'Mawasiliano',
+    privacy: 'Sera ya Faragha',
+    terms: 'Masharti ya Matumizi',
+    disclaimer: 'Kanusho la Kimatibabu',
+  },
+  navbar: {
+    openMenu: 'Fungua menyu',
+    closeMenu: 'Funga menyu',
+  },
+  placeholder: {
+    badge: 'Inaendelea Kujengwa',
+    body: 'Ukurasa huu ni sehemu ya mpango wa DARAJA na utafika katika hatua ijayo. Kwa sasa, unaweza kutembelea mfumo wa muundo au kurudi mwanzo.',
+    backHome: 'Rudi Mwanzo',
+  },
+  notFound: {
+    title: 'Ukurasa Haukupatikana',
+    body: 'Ukurasa unautafuta haupo au unaweza kuwa umehamishwa.',
+    backHome: 'Rudi Mwanzo',
+  },
+  footer: {
+    mission: 'Elimu sahili na ya kuaminika ya afya ya meno kwa kila familia ya Kenya.',
+    explore: 'Chunguza',
+    company: 'Kampuni',
+    legal: 'Kisheria',
+    disclaimer:
+      'DARAJA hutoa elimu ya afya, si ushauri wa matibabu. Kwa maswali ya kibinafsi, wasiliana daima na mtaalamu aliyeidhinishwa wa afya ya meno.',
+    rights: 'Haki zote zimehifadhiwa.',
+  },
   showcase: {
-    headerCta: 'Uliza Daraja',
-    tempSwitchNote:
-      'Chaguo lako limehifadhiwa kwenye kifaa hiki, na unaweza kulibadilisha wakati wowote. Badilishaji la kudumu litakuja na menyu katika hatua inayofuata.',
     typographyTitle: 'Maandishi — Manrope Variable',
     eyebrow: 'Lebo ndogo ya sehemu',
     heroTitle: 'Tabasamu lako linastahili habari bora.',
@@ -45,6 +77,7 @@ export const sw: Dictionary = {
     softDesc: 'Kadi tulivu na sehemu za kawaida.',
     liftName: 'shadow-lift',
     liftDesc: 'Hali za hover na vipengele muhimu.',
-    footer: 'Hatua ya tatu imekamilika — injini ya lugha ipo tayari. Hatua inayofuata: urambazaji na menyu.',
+    footer:
+      'Marejeleo ya mfumo wa muundo — kila tokeni na kipengele kwenye ukurasa huu ni chanzo kimoja cha ukweli kwa tovuti nzima.',
   },
 }

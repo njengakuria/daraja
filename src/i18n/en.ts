@@ -6,10 +6,42 @@ export const en = {
   brand: {
     tagline: 'Bridging the gap to better oral health',
   },
+  pages: {
+    home: 'Home',
+    learn: 'Learn',
+    ask: 'Ask Daraja',
+    find: 'Find a Dentist',
+    about: 'About',
+    faqs: 'FAQs',
+    contact: 'Contact',
+    privacy: 'Privacy Policy',
+    terms: 'Terms of Use',
+    disclaimer: 'Medical Disclaimer',
+  },
+  navbar: {
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+  },
+  placeholder: {
+    badge: 'Under construction',
+    body: 'This page is part of the DARAJA roadmap and arrives in an upcoming stage. In the meantime, you can visit the design system or head back home.',
+    backHome: 'Back to Home',
+  },
+  notFound: {
+    title: 'Page not found',
+    body: 'The page you are looking for does not exist or may have moved.',
+    backHome: 'Back to Home',
+  },
+  footer: {
+    mission: 'Simple, trusted oral health education for every Kenyan family.',
+    explore: 'Explore',
+    company: 'Company',
+    legal: 'Legal',
+    disclaimer:
+      'DARAJA provides health education, not medical advice. For personal concerns, always consult a qualified oral health professional.',
+    rights: 'All rights reserved.',
+  },
   showcase: {
-    headerCta: 'Ask Daraja',
-    tempSwitchNote:
-      'Your choice is saved on this device, and you can change it at any point. The permanent switcher joins the navbar in the next stage.',
     typographyTitle: 'Typography — Manrope Variable',
     eyebrow: 'Section eyebrow',
     heroTitle: 'Your smile deserves better information.',
@@ -43,7 +75,8 @@ export const en = {
     softDesc: 'Resting cards and quiet surfaces.',
     liftName: 'shadow-lift',
     liftDesc: 'Hover states and emphasised moments.',
-    footer: 'Stage 3 complete — the language engine is live. Next: navigation and layout.',
+    footer:
+      'Design system reference — every token and component on this page is the single source of truth for the whole site.',
   },
 }
 
