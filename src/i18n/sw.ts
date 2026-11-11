@@ -24,6 +24,67 @@ export const sw: Dictionary = {
     openMenu: 'Fungua menyu',
     closeMenu: 'Funga menyu',
   },
+  home: {
+    hero: {
+      eyebrow: 'Elimu bila malipo ya afya ya meno · kwa Kenya',
+      title: 'Kuunganisha pengo kuelekea afya bora ya meno.',
+      lead:
+        'Daraja hukupa majibu sahili na ya kuaminika kuhusu meno na fizi zako — kwa Kiswahili na Kiingereza, bila malipo kabisa, popote ulipo.',
+      ctaPrimary: 'Anza Kujifunza',
+      ctaSecondary: 'Uliza Daraja',
+      chips: {
+        pain: 'Maumivu ya meno',
+        basics: 'Kusafisha na kutunza meno',
+        kids: 'Meno ya watoto',
+        care: 'Kupata daktari wa meno',
+      },
+      badgeLanguages: 'Kiswahili & Kiingereza',
+      badgeFree: 'Bila malipo',
+    },
+    paths: {
+      eyebrow: 'Unachoweza kufanya hapa',
+      title: 'Njia tatu za kupata msaada',
+      lead:
+        'Kila kitu kwenye Daraja ni bila malipo, kimeandikwa kwa lugha sahili, na kinakuambia wazi kile ambacho kinaweza na kile ambacho hakiwezi kufanya.',
+      learn: {
+        title: 'Kujifunza',
+        desc:
+          'Miongozo mifupi na ya lugha rahisi kuhusu mambo ya kila siku — kusafisha meno, maumivu ya meno, fizi zinazotokwa damu, na meno ya watoto — yaliyoandaliwa kwa makini kwa familia za Kenya.',
+        action: 'Tazama miongozo',
+      },
+      ask: {
+        title: 'Uliza Daraja',
+        desc:
+          'Msaidizi wa AI hubu swali lako kuhusu afya ya meno papo hapo — na hukuambia wazi wakati wowote ni bora uonane na daktari halisi.',
+        action: 'Uliza swali lako',
+      },
+      find: {
+        title: 'Tafuta Daktari wa Meno',
+        desc:
+          'Orodha sahili inayokusaidia kupata huduma halali ya meno karibu nawe — ya umma na ya binafsi — bila kukisia.',
+        action: 'Tafuta huduma karibu nawe',
+      },
+    },
+    emergency: {
+      label: 'Dharura',
+      title: 'Matatizo mengine ya meno hayawezi kusubiri.',
+      body:
+        'Ukikuta ugumu wa kupumua au kumeza, uvimbe unaosambaa hadi jicho au shingo, damu isiyokoma, au jino lililopigwa nje — nenda hospitali iliyo karibu mara moja, au piga 999 au 112.',
+    },
+    mission: {
+      eyebrow: 'Kwa nini Daraja ipo',
+      title: 'Habari bora ni daraja la kwanza.',
+      body:
+        'Magonjwa mengi ya afya ya meno yanaweza kuzuika mtu akiiyaelewa mapema — ila habari za kuaminika hazifiki kila mtu kwa urahisi. Daraja ilianzishwa kujaza pengo hili: elimu bila malipo, kwa lugha sahili ambazo Wakenya wanazungumza kila siku, ili uweze kuchukua hatua mapema na kujua wakati wa kuonana na mtaalamu.',
+      cta: 'Soma hadithi yetu',
+    },
+    finalCta: {
+      title: 'Tabasamu lako linastahili habari bora.',
+      body: 'Anza na miongozo yetu, au ulize swali ambalo umekuwa ukiwachelewesha.',
+      primary: 'Chunguza miongozo',
+      secondary: 'Uliza Daraja',
+    },
+  },
   placeholder: {
     badge: 'Inaendelea Kujengwa',
     body: 'Ukurasa huu ni sehemu ya mpango wa DARAJA na utafika katika hatua ijayo. Kwa sasa, unaweza kutembelea mfumo wa muundo au kurudi mwanzo.',

@@ -4,6 +4,7 @@ import { PlaceholderPage } from '@/components/PlaceholderPage'
 import { SiteLayout } from '@/components/SiteLayout'
 import { LanguageProvider, useI18n } from '@/i18n/LanguageContext'
 import DesignSystemPage from '@/pages/DesignSystemPage'
+import HomePage from '@/pages/HomePage'
 
 function NotFoundPage() {
   const { dict } = useI18n()
@@ -28,7 +29,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route element={<SiteLayout />}>
-        <Route index element={<PlaceholderPage title={dict.pages.home} />} />
+        <Route index element={<HomePage />} />
         <Route path="learn" element={<PlaceholderPage title={dict.pages.learn} />} />
         <Route path="ask" element={<PlaceholderPage title={dict.pages.ask} />} />
         <Route path="find-a-dentist" element={<PlaceholderPage title={dict.pages.find} />} />

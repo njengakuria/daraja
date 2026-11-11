@@ -22,6 +22,67 @@ export const en = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
   },
+  home: {
+    hero: {
+      eyebrow: 'Free oral health education · made for Kenya',
+      title: 'Bridging the gap to better oral health.',
+      lead:
+        'Daraja gives you simple, trustworthy answers about your teeth and gums — in English and Kiswahili, completely free, wherever you are.',
+      ctaPrimary: 'Start Learning',
+      ctaSecondary: 'Ask Daraja',
+      chips: {
+        pain: 'Toothache & pain',
+        basics: 'Brushing & flossing',
+        kids: 'Children’s teeth',
+        care: 'Finding a dentist',
+      },
+      badgeLanguages: 'English & Kiswahili',
+      badgeFree: 'Free',
+    },
+    paths: {
+      eyebrow: 'What you can do here',
+      title: 'Three ways Daraja helps you',
+      lead:
+        'Everything on Daraja is free, written in plain language, and honest about what it can and cannot do.',
+      learn: {
+        title: 'Learn',
+        desc:
+          'Short, plain-language guides on the everyday things — brushing, toothache, bleeding gums, children’s teeth — written with Kenyan families in mind.',
+        action: 'Browse the guides',
+      },
+      ask: {
+        title: 'Ask Daraja',
+        desc:
+          'An AI assistant that answers your oral health questions in seconds — and always tells you honestly when it is time to see a real dentist.',
+        action: 'Ask your question',
+      },
+      find: {
+        title: 'Find a Dentist',
+        desc:
+          'A simple directory to help you locate qualified dental care near you, public and private, without guesswork.',
+        action: 'Find care near you',
+      },
+    },
+    emergency: {
+      label: 'Emergency',
+      title: 'Some dental problems cannot wait.',
+      body:
+        'Difficulty breathing or swallowing, swelling that spreads towards the eye or neck, bleeding that will not stop, or a tooth knocked out — go to the nearest hospital right away, or call 999 or 112.',
+    },
+    mission: {
+      eyebrow: 'Why Daraja exists',
+      title: 'Good information is the first bridge.',
+      body:
+        'Most oral health problems can be prevented when people understand them early — yet trusted information is not easy for everyone to reach. Daraja exists to close that gap: free, plain-language education in the languages Kenyans speak every day, so you can act early and know when it is time to see a professional.',
+      cta: 'Read our story',
+    },
+    finalCta: {
+      title: 'Your smile deserves better information.',
+      body: 'Start with a guide, or ask the question you have been putting off.',
+      primary: 'Explore the guides',
+      secondary: 'Ask Daraja',
+    },
+  },
   placeholder: {
     badge: 'Under construction',
     body: 'This page is part of the DARAJA roadmap and arrives in an upcoming stage. In the meantime, you can visit the design system or head back home.',
