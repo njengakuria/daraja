@@ -1,15 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* DARAJA brand palette */
+  /* DARAJA brand anchors */
   --color-deep-teal: #0A4969;
+  --color-teal-dark: #083951;
   --color-forest-green: #234B3B;
   --color-terracotta: #C87558;
+  --color-terra-dark: #9C5238;
+  --color-terra-deep: #7E3F2B;
   --color-ivory: #F7F3E9;
+  --color-sand: #EDE5D4;
+  --color-ink: #1B2B33;
+  --color-muted: #4E626B;
+  --color-line: #E3D9C6;
+
+  /* Elevation */
+  --shadow-soft: 0 1px 2px rgb(27 43 51 / 0.05), 0 10px 30px -12px rgb(27 43 51 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(27 43 51 / 0.06), 0 18px 44px -14px rgb(27 43 51 / 0.20);
+
+  /* Motion */
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 body {
-  @apply bg-ivory font-sans text-slate-800 antialiased;
+  @apply bg-ivory font-sans text-ink antialiased;
 }
