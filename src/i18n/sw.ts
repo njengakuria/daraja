@@ -55,7 +55,7 @@ export const sw: Dictionary = {
       ask: {
         title: 'Uliza Daraja',
         desc:
-          'Msaidizi wa AI hubu swali lako kuhusu afya ya meno papo hapo — na hukuambia wazi wakati wowote ni bora uonane na daktari halisi.',
+          'Msaidizi wa AI hujibu swali lako kuhusu afya ya meno papo hapo — na hukuambia wazi wakati wowote ni bora uonane na daktari halisi.',
         action: 'Uliza swali lako',
       },
       find: {
@@ -84,6 +84,67 @@ export const sw: Dictionary = {
       primary: 'Chunguza miongozo',
       secondary: 'Uliza Daraja',
     },
+  },
+  learn: {
+    eyebrow: 'Maktaba ya Kujifunza',
+    title: 'Miongozo ya lugha rahisi kwa afya ya meno ya kila siku',
+    lead:
+      'Miongozo mifupi na ya vitendo kuhusu mambo ambayo watu huuliza kweli — yameandikwa kwa maneno sahili na ni bila malipo kwa wote.',
+    filterLabel: 'Chuja miongozo kwa mada',
+    filterAll: 'Mada zote',
+    readGuide: 'Soma mwongozo',
+    minutes: 'dakika za kusoma',
+    categories: {
+      basics: 'Misingi ya kila siku',
+      pain: 'Maumivu na matatizo',
+      gums: 'Fizi na kutokwa damu',
+    },
+    seeDentistTitle: 'Ni lini uonane na daktari wa meno',
+    seeDentistLead:
+      'Mwongozo huu ni elimu ya jumla. Panga kuonana na daktari wa meno kama yoyote ya haya inakuhusu:',
+    articleDisclaimer:
+      'DARAJA hutoa elimu ya afya, si ushauri wa kimatibabu wa kibinafsi. Ni daktari wa meno tu, baada ya ukaguzi, anayeweza kupima na kutibu.',
+    backToGuides: 'Miongozo yote',
+    guideNotFoundTitle: 'Mwongozo haupatikani',
+    guideNotFoundBody:
+      'Mwongozo unautafuta haupo. Chunguza maktaba kupata ule unaohitaji.',
+    libraryNote:
+      'Miongozo mipya huongezwa hatua kwa hatua — maktaba hukua kadiri kila mwongozo unapoandikwa kwa makini kwa lugha zote mbili.',
+  },
+  ask: {
+    eyebrow: 'Kwa Kiswahili na Kiingereza',
+    title: 'Uliza Daraja.',
+    lead:
+      'Majibu sahili kuhusu afya ya meno, kwa lugha yako. Daraja anaeleza habari za kuaminika — hatoi utambuzi, na hukuambia ni lini uonane na daktari.',
+    safetyNote:
+      'Daraja hutoa maelezo na tafsiri ya habari za kuaminika — hatoi utambuzi, hatoi dawa, wala haibadilishi daktari wa meno.',
+    statusBadge: 'Jaribio la awali — bado hatujaunganisha msaidizi wa AI',
+    suggestionsLabel: 'Jaribu kuuliza',
+    suggestions: [
+      'Ni mara ngapi nisugu meno yangu?',
+      'Jino la mtoto wangu lina doa jeusi — nifanye nini?',
+      'Ni njia gani bora ya kutuliza maumivu ya meno usiku?',
+    ],
+    welcome:
+      'Habari! Mimi ni Daraja, mwongozo wako wa afya ya meno. Niulize chochote kuhusu kusugu meno, maumivu ya jino, meno ya watoto, au kupata huduma karibu nawe. Natoa habari za kuaminika — sitoi utambuzi, na katika dharura nitakuonyesha njia ya haraka ya kupata msaada.',
+    inputLabel: 'Andika swali lako',
+    inputPlaceholder: 'Andika swali lako…',
+    send: 'Tuma',
+    thinking: 'Daraja anafikiri…',
+    emergency: {
+      title: 'Hii inaonekana kuwa dharura',
+      body:
+        'Daraja hawezi kukupima, na matatizo mengine hayawezi kusubiri. Ikiwa unapata ugumu wa kupumua au kumeza, ikiwa uvimbe unaenea, au ikiwa damu haiishi — nenda hospitali iliyo karibu mara moja, au piga 999 au 112.',
+    },
+    offline: {
+      title: 'Daraja haijaunganishwa bado',
+      body:
+        'Tunajenga daraja kati ya Daraja na hazina yake ya maarifa sasa hivi. Kwa sasa, kila mwongozo katika maktaba ya Learn umeandikwa kwa makini na upo tayari leo.',
+      link: 'Chunguza maktaba ya Learn',
+    },
+    disclaimer:
+      'Daraja hutoa habari za jumla, si ushauri wa kimatibabu wa kibinafsi. Kwa huduma inayokufaa, tembelea kliniki ya meno.',
+    disclaimerLink: 'Soma kanusho yetu ya kimatibabu',
   },
   placeholder: {
     badge: 'Inaendelea Kujengwa',

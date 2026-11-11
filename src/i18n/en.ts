@@ -83,6 +83,67 @@ export const en = {
       secondary: 'Ask Daraja',
     },
   },
+  learn: {
+    eyebrow: 'The Learn library',
+    title: 'Plain-language guides for everyday oral health',
+    lead:
+      'Short, practical guides on the things people actually ask about — written in simple words and free for everyone.',
+    filterLabel: 'Filter guides by topic',
+    filterAll: 'All topics',
+    readGuide: 'Read guide',
+    minutes: 'min read',
+    categories: {
+      basics: 'Everyday basics',
+      pain: 'Pain & problems',
+      gums: 'Gums & bleeding',
+    },
+    seeDentistTitle: 'When to see a dentist',
+    seeDentistLead:
+      'This guide is general education. Book a dental visit if any of the following applies to you:',
+    articleDisclaimer:
+      'DARAJA shares health education, not personal medical advice. A dentist can only diagnose and treat after examining you.',
+    backToGuides: 'All guides',
+    guideNotFoundTitle: 'Guide not found',
+    guideNotFoundBody:
+      'The guide you are looking for does not exist. Browse the library to find what you need.',
+    libraryNote:
+      'New guides are added step by step — the library grows as each guide is written carefully in both languages.',
+  },
+  ask: {
+    eyebrow: 'In English and Kiswahili',
+    title: 'Ask Daraja.',
+    lead:
+      'Simple answers about oral health, in your language. Daraja explains trusted information — it never diagnoses, and it tells you when it is time to see a dentist.',
+    safetyNote:
+      'Daraja explains and translates trusted information — it never diagnoses, never prescribes, and never replaces a visit to the dentist.',
+    statusBadge: 'Early preview — the AI assistant is not connected yet',
+    suggestionsLabel: 'Try asking',
+    suggestions: [
+      'How often should I brush my teeth?',
+      'My child’s tooth has a black spot — what should I do?',
+      'What is the best way to ease toothache at night?',
+    ],
+    welcome:
+      'Habari! I’m Daraja, your oral health guide. Ask me about brushing, toothache, children’s teeth, or finding care near you. I share trusted information — I never diagnose, and in an emergency I will always show you the fastest way to get help.',
+    inputLabel: 'Type your question',
+    inputPlaceholder: 'Type your question…',
+    send: 'Send',
+    thinking: 'Daraja is thinking…',
+    emergency: {
+      title: 'This sounds urgent',
+      body:
+        'Daraja cannot examine you, and some problems cannot wait. If you are having trouble breathing or swallowing, if swelling is spreading, or if bleeding will not stop — go to the nearest hospital right away, or call 999 or 112.',
+    },
+    offline: {
+      title: 'Daraja isn’t connected yet',
+      body:
+        'We are building the bridge between Daraja and its knowledge base right now. Meanwhile, every guide in the Learn library is written, reviewed, and ready today.',
+      link: 'Explore the Learn library',
+    },
+    disclaimer:
+      'Daraja shares general information, not personal medical advice. For care that fits you, visit a dental clinic.',
+    disclaimerLink: 'Read our medical disclaimer',
+  },
   placeholder: {
     badge: 'Under construction',
     body: 'This page is part of the DARAJA roadmap and arrives in an upcoming stage. In the meantime, you can visit the design system or head back home.',
