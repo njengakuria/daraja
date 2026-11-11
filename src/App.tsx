@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/ui/Button'
 import { Logo } from '@/components/Logo'
 
 const palette = [
