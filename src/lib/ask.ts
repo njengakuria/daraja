@@ -1,14 +1,15 @@
-// The bridge between the chat UI and Daraja's future backend.
+// The bridge between the chat UI and Daraja's backend.
 //
-// Stage 7 (now): no backend exists yet, so sendQuestion() returns
-// { kind: 'offline' } immediately and the page answers honestly — no fake
-// answers, ever.
+// The contract (promised in Stage 7, honoured in Stage 8):
+//   sendQuestion(question, language) -> { kind: 'answer', text } | { kind: 'offline' }
+//   POST to VITE_API_URL with { question, language } -> { answer } expected
 //
-// Stage 8: we deploy the Express server, set VITE_API_URL to its Render URL
-// in a .env file, and this exact function starts returning real answers.
-// Nothing in AskPage.tsx will need to change.
+// Any failure — wrong URL, server asleep, rate limit, missing answer — is
+// reported as { kind: 'offline' } so the page can answer honestly. The UI
+// never invents content and never hides a failure.
 //
-// API keys stay on the server. The browser only ever talks to our own API.
+// API keys stay on the server. The browser only ever talks to our own API,
+// so the AI key is never shipped to any visitor.
 
 export type AskResult =
   | { kind: 'offline' } // no backend reachable — answer honestly
@@ -16,8 +17,11 @@ export type AskResult =
 
 const API_URL = import.meta.env.VITE_API_URL as string | undefined
 
-export async function sendQuestion(question: string): Promise<AskResult> {
-  // No backend configured yet: say so honestly instead of pretending.
+export async function sendQuestion(
+  question: string,
+  language: 'en' | 'sw' = 'en',
+): Promise<AskResult> {
+  // No backend configured: say so honestly instead of pretending.
   if (!API_URL) {
     return { kind: 'offline' }
   }
@@ -26,7 +30,7 @@ export async function sendQuestion(question: string): Promise<AskResult> {
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, language }),
     })
     if (!response.ok) {
       return { kind: 'offline' }

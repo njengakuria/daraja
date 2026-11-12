@@ -1,0 +1,104 @@
+// daraja-api — one endpoint, safety-first.
+//
+// What lives here and why:
+//  - POST /api/ask  : the exact contract src/lib/ask.ts promised in Stage 7
+//  - the SAME emergency check as the browser, run again here. The browser
+//    check can be bypassed (it is just JavaScript); this one cannot.
+//  - the rate limiter and the CORS whitelist: a public, free-tier API must
+//    be able to say "no".
+//
+// What never lives here: secrets in code. Everything sensitive is read from
+// .env, which is git-ignored.
+
+import 'dotenv/config'
+import cors from 'cors'
+import express from 'express'
+import { askGemini } from './gemini.js'
+import { detectEmergency, EMERGENCY_REPLIES } from './safety.js'
+
+const app = express()
+const PORT = Number(process.env.PORT) || 3001
+
+// Who may call this API. Anything not on this list is rejected by the
+// browser itself before a single request leaves it. Locally that is Vite's
+// dev server; the Vercel URL joins this list in Stage 8.3.
+const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+
+app.use(cors({ origin: allowedOrigins }))
+// Ask-page messages are short. 10kb is a generous ceiling that still blocks
+// abuse.
+app.use(express.json({ limit: '10kb' }))
+
+// A tiny in-memory rate limiter: 10 questions per minute per IP.
+// Free tiers are killed by abuse, not by honest visitors.
+const WINDOW_MS = 60_000
+const MAX_PER_WINDOW = 10
+const hits = new Map()
+
+function rateLimit(request, response, next) {
+  const key = request.ip ?? 'unknown'
+  const now = Date.now()
+  const recent = (hits.get(key) ?? []).filter(
+    (time) => now - time < WINDOW_MS,
+  )
+  if (recent.length >= MAX_PER_WINDOW) {
+    return response.status(429).json({ error: 'too_many_requests' })
+  }
+  recent.push(now)
+  hits.set(key, recent)
+  next()
+}
+
+// Health check — Render's dashboard pings this, and so do you, to know the
+// server is alive without spending an AI request.
+app.get('/health', (_request, response) => {
+  response.json({ ok: true, service: 'daraja-api' })
+})
+
+app.post('/api/ask', rateLimit, async (request, response) => {
+  // 1. Validate — never trust the network.
+  const question =
+    typeof request.body?.question === 'string'
+      ? request.body.question.trim()
+      : ''
+  const language = request.body?.language === 'sw' ? 'sw' : 'en'
+
+  if (!question) {
+    return response.status(400).json({ error: 'empty_question' })
+  }
+  if (question.length > 500) {
+    return response.status(400).json({ error: 'question_too_long' })
+  }
+
+  // 2. The safety check, again, on the server. Two independent checks are
+  //    safer than one — this backstop covers direct API calls and any
+  //    browser whose JavaScript check failed.
+  if (detectEmergency(question)) {
+    return response.json({ answer: EMERGENCY_REPLIES[language] })
+  }
+
+  // 3. A real answer, or an honest failure — never a made-up reply.
+  try {
+    const text = await askGemini({ question, language })
+    if (!text) {
+      return response.status(503).json({ error: 'ai_unavailable' })
+    }
+    return response.json({ answer: text })
+  } catch (error) {
+    console.error('[ask] unexpected failure:', error)
+    return response.status(503).json({ error: 'ai_unavailable' })
+  }
+})
+
+app.listen(PORT, () => {
+  console.log(`daraja-api listening on http://localhost:${PORT}`)
+  console.log(`allowed origins: ${allowedOrigins.join(', ')}`)
+  console.log(
+    process.env.GEMINI_API_KEY
+      ? `gemini: key loaded, model "${process.env.GEMINI_MODEL || 'gemini-3.6-flash'}"`
+      : 'gemini: NO KEY — every question will return 503 until you set GEMINI_API_KEY',
+  )
+})

@@ -1,0 +1,19 @@
+{
+  "name": "daraja-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daraja's Express backend — one endpoint, honest answers, API keys never leave here.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0"
+  }
+}
