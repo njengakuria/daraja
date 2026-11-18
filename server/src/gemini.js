@@ -11,6 +11,10 @@
 //    and body)
 
 const API_ROOT = 'https://generativelanguage.googleapis.com/v1beta/models'
+const RETRY_DELAY_MS = 500
+
+const wait = (milliseconds) =>
+  new Promise((resolve) => setTimeout(resolve, milliseconds))
 
 // Daraja's constitution. Every answer the model produces is constrained by
 // these rules — this is where "no diagnosis, no prescriptions, honest
@@ -49,15 +53,21 @@ function buildSystemPrompt(language) {
  */
 export async function askGemini({ question, language }) {
   const apiKey = process.env.GEMINI_API_KEY
-  const model = process.env.GEMINI_MODEL || 'gemini-3.6-flash'
+  const primaryModel = process.env.GEMINI_MODEL || 'gemini-3.6-flash'
+  const fallbackModels = (
+    process.env.GEMINI_FALLBACK_MODELS ||
+    'gemini-3.1-flash-lite,gemini-3.5-flash,gemini-2.5-flash'
+  )
+    .split(',')
+    .map((model) => model.trim())
+    .filter(Boolean)
+  const models = [...new Set([primaryModel, ...fallbackModels])]
 
   // No key configured: fail honestly, loudly in the log, and cheaply.
   if (!apiKey) {
     console.error('[gemini] no GEMINI_API_KEY set — refusing to answer')
     return null
   }
-
-  const url = `${API_ROOT}/${model}:generateContent`
 
   const body = {
     systemInstruction: {
@@ -71,60 +81,115 @@ export async function askGemini({ question, language }) {
     ],
     generationConfig: {
       temperature: 0.4,
-      maxOutputTokens: 512,
+      maxOutputTokens: 1024,
     },
   }
 
-  let response
-  try {
-    response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        // The key travels in a header, never in the URL, so it cannot leak
-        // into logs.
-        'x-goog-api-key': apiKey,
-      },
-      body: JSON.stringify(body),
-      // Never let one AI call hang the whole request: 30s and give up.
-      signal: AbortSignal.timeout(30_000),
-    })
-  } catch (error) {
-    console.error('[gemini] network error:', error.message)
-    return null
+  for (const [modelIndex, model] of models.entries()) {
+    // Retry transient capacity failures once, then move to the fallback model.
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      let response
+      try {
+        const thinkingConfig = model.startsWith('gemini-3.')
+          ? { thinkingLevel: 'minimal' }
+          : model.startsWith('gemini-2.5-')
+            ? { thinkingBudget: 128 }
+            : undefined
+        const requestBody = {
+          ...body,
+          generationConfig: {
+            ...body.generationConfig,
+            ...(thinkingConfig ? { thinkingConfig } : {}),
+          },
+        }
+
+        response = await fetch(`${API_ROOT}/${model}:generateContent`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            // The key travels in a header, never in the URL, so it cannot leak
+            // into logs.
+            'x-goog-api-key': apiKey,
+          },
+          body: JSON.stringify(requestBody),
+          // Keep a slow or overloaded model from delaying fallback models.
+          signal: AbortSignal.timeout(15_000),
+        })
+      } catch (error) {
+        console.error(`[gemini] network error for "${model}":`, error.message)
+        if (modelIndex < models.length - 1) {
+          console.warn(`[gemini] trying fallback model "${models[modelIndex + 1]}"`)
+          break
+        }
+        return null
+      }
+
+      if (response.ok) {
+        try {
+          const data = await response.json()
+          const candidate = data.candidates?.[0]
+          const text = (candidate?.content?.parts ?? [])
+            .filter((part) => part.thought !== true)
+            .map((part) => part.text)
+            .filter(Boolean)
+            .join(' ')
+            .trim()
+
+          // Never expose Gemini's thought parts, blocked replies, or answers
+          // cut off by the output token limit.
+          if (data.promptFeedback?.blockReason || candidate?.finishReason === 'SAFETY') {
+            console.error(
+              `[gemini] reply blocked (model="${model}", finishReason=${candidate?.finishReason ?? 'unknown'}, blockReason=${data.promptFeedback?.blockReason ?? 'none'})`,
+            )
+            return null
+          }
+          if (text && candidate?.finishReason !== 'MAX_TOKENS') {
+            return text
+          }
+          console.error(
+            `[gemini] empty or truncated reply from "${model}" (finishReason=${candidate?.finishReason ?? 'unknown'})`,
+          )
+        } catch (error) {
+          console.error('[gemini] response was not JSON:', error.message)
+          return null
+        }
+        if (modelIndex < models.length - 1) {
+          console.warn(`[gemini] trying fallback model "${models[modelIndex + 1]}"`)
+        }
+        break
+      }
+
+      const detail = await response.text().catch(() => '')
+      console.error(
+        `[gemini] HTTP ${response.status} for model "${model}": ${detail.slice(0, 300)}`,
+      )
+
+      if (response.status === 429) {
+        // Quotas can differ by model. Try the next configured model rather
+        // than failing the visitor's question immediately.
+        if (modelIndex < models.length - 1) {
+          console.warn(`[gemini] trying fallback model "${models[modelIndex + 1]}" after rate limit`)
+          break
+        }
+        return null
+      }
+
+      if (response.status !== 503) {
+        // A retired or unavailable fallback should not prevent later fallback
+        // models from being tried. Fail fast for errors from the primary model.
+        if (modelIndex > 0 && response.status === 404) break
+        return null
+      }
+      if (attempt === 0) {
+        await wait(RETRY_DELAY_MS)
+        continue
+      }
+      if (modelIndex < models.length - 1) {
+        console.warn(`[gemini] trying fallback model "${models[modelIndex + 1]}"`)
+      }
+    }
+
   }
 
-  if (!response.ok) {
-    const detail = await response.text().catch(() => '')
-    console.error(
-      `[gemini] HTTP ${response.status} for model "${model}": ${detail.slice(0, 300)}`,
-    )
-    return null
-  }
-
-  let data
-  try {
-    data = await response.json()
-  } catch (error) {
-    console.error('[gemini] response was not JSON:', error.message)
-    return null
-  }
-
-  // Google can refuse (safety filters) or answer without text. Both are
-  // treated the same way: no text, no answer.
-  const candidate = data.candidates?.[0]
-  const text = (candidate?.content?.parts ?? [])
-    .map((part) => part.text)
-    .filter(Boolean)
-    .join(' ')
-    .trim()
-
-  if (!text) {
-    console.error(
-      `[gemini] empty reply (finishReason=${candidate?.finishReason ?? 'unknown'}, blockReason=${data.promptFeedback?.blockReason ?? 'none'})`,
-    )
-    return null
-  }
-
-  return text
+  return null
 }
