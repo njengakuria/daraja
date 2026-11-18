@@ -114,14 +114,8 @@ export default function AskPage() {
         <p className="text-sm leading-relaxed text-muted">{ask.safetyNote}</p>
       </div>
 
-      {/* Honest status: in this stage the AI is not wired up yet */}
-      <p className="mt-8 inline-flex items-center gap-2 rounded-full bg-terra-dark/10 px-4 py-1.5 text-xs font-bold text-terra-dark">
-        <Unplug className="h-3.5 w-3.5" aria-hidden="true" />
-        {ask.statusBadge}
-      </p>
-
       {/* Suggested questions */}
-      <div className="mt-4">
+      <div className="mt-8">
         <p className="text-sm font-bold text-ink">{ask.suggestionsLabel}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {ask.suggestions.map((suggestion) => (

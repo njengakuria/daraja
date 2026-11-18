@@ -116,7 +116,6 @@ export const en = {
       'Simple answers about oral health, in your language. Daraja explains trusted information — it never diagnoses, and it tells you when it is time to see a dentist.',
     safetyNote:
       'Daraja explains and translates trusted information — it never diagnoses, never prescribes, and never replaces a visit to the dentist.',
-    statusBadge: 'Early preview — the AI assistant is not connected yet',
     suggestionsLabel: 'Try asking',
     suggestions: [
       'How often should I brush my teeth?',
@@ -135,9 +134,9 @@ export const en = {
         'Daraja cannot examine you, and some problems cannot wait. If you are having trouble breathing or swallowing, if swelling is spreading, or if bleeding will not stop — go to the nearest hospital right away, or call 999 or 112.',
     },
     offline: {
-      title: 'Daraja isn’t connected yet',
+      title: 'Daraja could not answer just now',
       body:
-        'We are building the bridge between Daraja and its knowledge base right now. Meanwhile, every guide in the Learn library is written, reviewed, and ready today.',
+        'The answer service is temporarily unavailable. Please try again in a moment, or browse the reviewed guides in the Learn library.',
       link: 'Explore the Learn library',
     },
     disclaimer:

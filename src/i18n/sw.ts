@@ -118,7 +118,6 @@ export const sw: Dictionary = {
       'Majibu sahili kuhusu afya ya meno, kwa lugha yako. Daraja anaeleza habari za kuaminika — hatoi utambuzi, na hukuambia ni lini uonane na daktari.',
     safetyNote:
       'Daraja hutoa maelezo na tafsiri ya habari za kuaminika — hatoi utambuzi, hatoi dawa, wala haibadilishi daktari wa meno.',
-    statusBadge: 'Jaribio la awali — bado hatujaunganisha msaidizi wa AI',
     suggestionsLabel: 'Jaribu kuuliza',
     suggestions: [
       'Ni mara ngapi nisugu meno yangu?',
@@ -137,9 +136,9 @@ export const sw: Dictionary = {
         'Daraja hawezi kukupima, na matatizo mengine hayawezi kusubiri. Ikiwa unapata ugumu wa kupumua au kumeza, ikiwa uvimbe unaenea, au ikiwa damu haiishi — nenda hospitali iliyo karibu mara moja, au piga 999 au 112.',
     },
     offline: {
-      title: 'Daraja haijaunganishwa bado',
+      title: 'Daraja haijaweza kujibu kwa sasa',
       body:
-        'Tunajenga daraja kati ya Daraja na hazina yake ya maarifa sasa hivi. Kwa sasa, kila mwongozo katika maktaba ya Learn umeandikwa kwa makini na upo tayari leo.',
+        'Huduma ya majibu haipatikani kwa sasa. Tafadhali jaribu tena baada ya muda mfupi, au soma miongozo iliyokaguliwa katika maktaba ya Learn.',
       link: 'Chunguza maktaba ya Learn',
     },
     disclaimer:

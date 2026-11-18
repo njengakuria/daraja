@@ -15,17 +15,14 @@ export type AskResult =
   | { kind: 'offline' } // no backend reachable — answer honestly
   | { kind: 'answer'; text: string } // a real answer from the knowledge base
 
-const API_URL = import.meta.env.VITE_API_URL as string | undefined
+// Use the same-origin Vite proxy in development and a same-origin API route
+// by default in production. Deployments with a separate API can override it.
+const API_URL = (import.meta.env.VITE_API_URL as string | undefined) || '/api/ask'
 
 export async function sendQuestion(
   question: string,
   language: 'en' | 'sw' = 'en',
 ): Promise<AskResult> {
-  // No backend configured: say so honestly instead of pretending.
-  if (!API_URL) {
-    return { kind: 'offline' }
-  }
-
   try {
     const response = await fetch(API_URL, {
       method: 'POST',
