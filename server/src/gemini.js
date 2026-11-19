@@ -4,6 +4,10 @@
 // ONLY file you change — the /api/ask contract ({question} in, {answer} out)
 // stays identical, and AskPage.tsx never notices.
 //
+// Stage 9.3: askGemini now accepts an optional `context` — reviewed guide
+// passages retrieved from Neon. It only shapes the prompt; the contract is
+// untouched, and with no context the prompt is exactly what Stage 8 sent.
+//
 // Why plain fetch instead of an SDK? Three reasons:
 //  - zero extra dependencies to install or update
 //  - the request shape is visible, so you learn what an AI call really is
@@ -19,9 +23,25 @@ const wait = (milliseconds) =>
 // Daraja's constitution. Every answer the model produces is constrained by
 // these rules — this is where "no diagnosis, no prescriptions, honest
 // fallbacks" is actually enforced, on the server, before every call.
-function buildSystemPrompt(language) {
+// Stage 9.3: when guide context was retrieved, it joins the constitution as
+// rules 8 and 9 — teach from the guides, admit honestly when they fall short.
+function buildSystemPrompt(language, context = '') {
   const replyLanguage =
     language === 'sw' ? 'Kiswahili (Swahili)' : 'English'
+
+  const groundingRules = context
+    ? [
+        '',
+        'Guide context — reviewed passages from the Daraja Learn library:',
+        '8. Ground your answer in the passages below: they are your facts, and',
+        '   your answer must stay consistent with what they teach.',
+        '9. If the passages do not cover the question, say so honestly and',
+        '   point to a dentist or the Daraja Learn library. Never fill the',
+        '   gap from memory with invented facts, studies, or statistics.',
+        '',
+        context,
+      ]
+    : []
 
   return [
     'You are Daraja, a public oral-health educator for people in Kenya.',
@@ -42,6 +62,7 @@ function buildSystemPrompt(language) {
     '6. Keep answers under 120 words. Warm, plain, short sentences.',
     '   Explain any medical term you must use.',
     `7. Write your answer in ${replyLanguage}.`,
+    ...groundingRules,
   ].join('\n')
 }
 
@@ -50,13 +71,16 @@ function buildSystemPrompt(language) {
  * Returns null for EVERY failure path (no key, network error, rate limit,
  * blocked reply, empty reply) — the caller turns null into an honest 503,
  * and the frontend shows the offline card. Never a made-up answer.
+ *
+ * `context` (Stage 9.3) is pre-retrieved guide text from Neon. Empty string
+ * (its default) means: answer exactly like Stage 8, no knowledge base involved.
  */
-export async function askGemini({ question, language }) {
+export async function askGemini({ question, language, context = '' }) {
   const apiKey = process.env.GEMINI_API_KEY
   const primaryModel = process.env.GEMINI_MODEL || 'gemini-3.6-flash'
   const fallbackModels = (
     process.env.GEMINI_FALLBACK_MODELS ||
-    'gemini-3.1-flash-lite,gemini-3.5-flash,gemini-2.5-flash'
+    'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite'
   )
     .split(',')
     .map((model) => model.trim())
@@ -71,7 +95,7 @@ export async function askGemini({ question, language }) {
 
   const body = {
     systemInstruction: {
-      parts: [{ text: buildSystemPrompt(language) }],
+      parts: [{ text: buildSystemPrompt(language, context) }],
     },
     contents: [
       {
@@ -90,11 +114,14 @@ export async function askGemini({ question, language }) {
     for (let attempt = 0; attempt < 2; attempt += 1) {
       let response
       try {
-        const thinkingConfig = model.startsWith('gemini-3.')
-          ? { thinkingLevel: 'minimal' }
-          : model.startsWith('gemini-2.5-')
-            ? { thinkingBudget: 128 }
-            : undefined
+        const thinkingConfig =
+          model.startsWith('gemini-3.8-') || model.startsWith('gemini-3.7-')
+            ? { thinkingLevel: 'low' }
+            : model.startsWith('gemini-3.')
+              ? { thinkingLevel: 'minimal' }
+              : model.startsWith('gemini-2.5-')
+                ? { thinkingBudget: 128 }
+                : undefined
         const requestBody = {
           ...body,
           generationConfig: {
@@ -174,10 +201,13 @@ export async function askGemini({ question, language }) {
         return null
       }
 
+      if (response.status === 404 && modelIndex < models.length - 1) {
+        // A retired model must not block healthy later fallbacks.
+        console.warn(`[gemini] trying fallback model "${models[modelIndex + 1]}"`)
+        break
+      }
+
       if (response.status !== 503) {
-        // A retired or unavailable fallback should not prevent later fallback
-        // models from being tried. Fail fast for errors from the primary model.
-        if (modelIndex > 0 && response.status === 404) break
         return null
       }
       if (attempt === 0) {

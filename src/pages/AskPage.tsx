@@ -27,7 +27,7 @@ interface ChatMessage {
 }
 
 export default function AskPage() {
-  const { dict } = useI18n()
+  const { dict, language } = useI18n()
   const ask = dict.ask
 
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -73,7 +73,7 @@ export default function AskPage() {
     }
 
     setIsTyping(true)
-    void sendQuestion(question).then((result) => {
+    void sendQuestion(question, language).then((result) => {
       const answerId = nextId.current++
       setMessages((previous) => [
         ...previous,

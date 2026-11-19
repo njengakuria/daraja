@@ -6,6 +6,11 @@
 //    check can be bypassed (it is just JavaScript); this one cannot.
 //  - the rate limiter and the CORS whitelist: a public, free-tier API must
 //    be able to say "no".
+//  - Stage 9.3 grounding: before every AI answer, the closest reviewed
+//    guide passages are pulled from the Neon knowledge base and handed to
+//    Gemini, so answers teach from Daraja's own guides, not pure memory.
+//  - Grounding receipts: the guides that fed each answer travel back to the
+//    frontend as `sources`, so the ask card can show what it taught from.
 //
 // What never lives here: secrets in code. Everything sensitive is read from
 // .env, which is git-ignored.
@@ -15,6 +20,7 @@ import cors from 'cors'
 import express from 'express'
 import { askGemini } from './gemini.js'
 import { detectEmergency, EMERGENCY_REPLIES } from './safety.js'
+import { retrieveContext, buildContextBlock } from './retrieval.js'
 
 const app = express()
 const PORT = Number(process.env.PORT) || 3001
@@ -80,13 +86,46 @@ app.post('/api/ask', rateLimit, async (request, response) => {
     return response.json({ answer: EMERGENCY_REPLIES[language] })
   }
 
-  // 3. A real answer, or an honest failure — never a made-up reply.
+  // 3. Ground the answer: pull the closest reviewed guide passages out of
+  //    the Neon knowledge base (Stage 9.2's guide_chunks table). If nothing
+  //    relevant is found — or Neon is briefly waking up — context stays
+  //    empty and Gemini answers from the constitution alone. The ask page
+  //    never breaks because the knowledge base had a bad day.
+  //    The guides that fed the answer are collected as `sources` — one chip
+  //    per guide, preferring the passage in the reply language.
+  let context = ''
+  let sources = []
   try {
-    const text = await askGemini({ question, language })
+    const { relevant } = await retrieveContext(question)
+    context = buildContextBlock(relevant)
+
+    const seen = new Set()
+    for (const pass of [language, 'any']) {
+      for (const chunk of relevant) {
+        if (pass !== 'any' && chunk.language !== pass) continue
+        if (seen.has(chunk.guide_slug)) continue
+        seen.add(chunk.guide_slug)
+        sources.push({ slug: chunk.guide_slug, title: chunk.guide_title })
+      }
+    }
+
+    console.log(
+      `[ask] grounded with ${relevant.length} guide chunk(s) from ${sources.length} guide(s)`,
+    )
+  } catch (error) {
+    console.error(
+      '[ask] retrieval failed — answering without guide context:',
+      error.message,
+    )
+  }
+
+  // 4. A real answer, or an honest failure — never a made-up reply.
+  try {
+    const text = await askGemini({ question, language, context })
     if (!text) {
       return response.status(503).json({ error: 'ai_unavailable' })
     }
-    return response.json({ answer: text })
+    return response.json({ answer: text, sources })
   } catch (error) {
     console.error('[ask] unexpected failure:', error)
     return response.status(503).json({ error: 'ai_unavailable' })
