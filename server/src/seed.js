@@ -12,6 +12,7 @@
 
 import 'dotenv/config'
 import pg from 'pg'
+const { Pool } = pg;
 import { guideChunks } from './guides-data.js'
 import { embedText } from './embed.js'
 
