@@ -15,6 +15,8 @@ import pg from 'pg'
 import { guideChunks } from './guides-data.js'
 import { embedText } from './embed.js'
 
+const { Pool } = pg
+
 const PAUSE_MS = 150 // small pause between calls — be gentle with the free tier
 
 async function main() {
