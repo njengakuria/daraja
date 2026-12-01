@@ -145,6 +145,79 @@ export const sw: Dictionary = {
       'Daraja hutoa habari za jumla, si ushauri wa kimatibabu wa kibinafsi. Kwa huduma inayokufaa, tembelea kliniki ya meno.',
     disclaimerLink: 'Soma kanusho yetu ya kimatibabu',
   },
+  dentist: {
+    eyebrow: 'Huduma ya meno iliyo karibu',
+    title: 'Tafuta daktari wa meno karibu nawe',
+    lead:
+      'Chunguza kliniki za meno zilizo kwenye ramani ya OpenStreetMap. Matokeo hupangwa kwa umbali kutoka eneo ulilochagua.',
+    locationPrivacy:
+      'Eneo lako hutumika kutafuta kliniki zilizo karibu. Tunazungusha eneo hilo hadi takriban kilomita 1 kabla ya kulituma kwa huduma ya OpenStreetMap ya Overpass; hatulihifadhi.',
+    useMyLocation: 'Tumia eneo langu',
+    yourLocation: 'Eneo lako',
+    locationRequesting: 'Tunaiomba kivinjari chako kitutumie eneo lako…',
+    locationUnsupported:
+      'Kivinjari hiki hakiwezi kushiriki eneo lako. Chagua kaunti hapa chini badala yake.',
+    locationDenied:
+      'Ruhusa ya kutumia eneo imekataliwa. Chagua kaunti hapa chini badala yake.',
+    locationUnavailable:
+      'Eneo lako halipatikani kwa sasa. Chagua kaunti hapa chini badala yake.',
+    locationTimeout:
+      'Ombi la eneo limechukua muda mrefu. Chagua kaunti hapa chini badala yake.',
+    countyLabel: 'Kaunti',
+    countyPlaceholder: 'Chagua kaunti',
+    radiusLabel: 'Umbali wa kutafuta',
+    radiusOptions: { 8: 'km 8', 15: 'km 15', 30: 'km 30' },
+    chooseCountyHint:
+      'Chagua kaunti, ongeza umbali wa kutafuta, au shiriki eneo lako ili kutafuta kliniki zilizo kwenye ramani.',
+    searching: 'Inatafuta kwenye OpenStreetMap…',
+    resultsOne: 'Kliniki 1 ya meno imepatikana ndani ya kilomita {radius} kutoka {place}.',
+    resultsMany:
+      'Kliniki {count} za meno zimepatikana ndani ya kilomita {radius} kutoka {place}.',
+    emptyTitle: 'Hakuna kliniki zilizo kwenye ramani zilizopatikana karibu',
+    emptyBody:
+      'Taarifa za OpenStreetMap hazijakamilika katika baadhi ya maeneo. Jaribu umbali mkubwa zaidi au kaunti ya jirani. Matokeo haya hayamaanishi kwamba hakuna madaktari wa meno katika eneo hilo.',
+    emptyFilter: 'Hakuna kliniki zinazolingana na kichujio hiki cha umiliki.',
+    errorTitle: 'Utafutaji wa kliniki haukukamilika',
+    errorUnavailable:
+      'OpenStreetMap haikurejesha matokeo ya kliniki. Kagua muunganisho wako wa intaneti kisha ujaribu tena.',
+    errorRateLimit:
+      'OpenStreetMap inapokea maombi mengi ya utafutaji kwa sasa. Subiri kidogo kabla ya kujaribu tena.',
+    errorTimeout:
+      'Utafutaji umechukua muda mrefu sana kujibiwa. Subiri kidogo, kisha ujaribu tena.',
+    retry: 'Jaribu tena',
+    filterLabel: 'Chuja kliniki kulingana na umiliki',
+    filters: {
+      all: 'Zote',
+      public: 'Za umma',
+      private: 'Za binafsi',
+      community: 'Za kidini / kijamii',
+      unlisted: 'Hazijaorodheshwa',
+    },
+    ownership: {
+      public: 'Ya umma',
+      private: 'Ya binafsi',
+      community: 'Ya kidini / kijamii',
+      unlisted: 'Umiliki haujaorodheshwa',
+    },
+    filterCount: '{label} ({count})',
+    clinicNameMissing: 'Kliniki ya meno (jina halijaorodheshwa)',
+    distanceUnit: 'km',
+    addressLabel: 'Anwani',
+    hoursLabel: 'Saa za kazi',
+    call: 'Piga simu',
+    website: 'Tovuti',
+    directions: 'Pata maelekezo',
+    clinicListTitle: 'Kliniki zilizo karibu',
+    mapLabel: 'Ramani ya kliniki za meno zilizo karibu',
+    mapAlternative:
+      'Orodha ya kliniki zilizo karibu inatoa taarifa zilezile kwa maandishi.',
+    mapContributors: 'wachangiaji',
+    osmReminder:
+      'Taarifa za kliniki huongezwa na watu wanaochangia OpenStreetMap. Piga simu kuthibitisha saa za kazi na huduma kabla ya kusafiri.',
+    emergencyTitle: 'Wakati wa kutafuta msaada wa haraka',
+    emergencyBody:
+      'Kwa uvimbe mkubwa usoni, shida ya kupumua au kumeza, au damu isiyokoma, nenda hospitali iliyo karibu au piga 999 au 112.',
+  },
   placeholder: {
     badge: 'Inaendelea Kujengwa',
     body: 'Ukurasa huu ni sehemu ya mpango wa DARAJA na utafika katika hatua ijayo. Kwa sasa, unaweza kutembelea mfumo wa muundo au kurudi mwanzo.',

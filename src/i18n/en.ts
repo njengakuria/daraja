@@ -143,6 +143,78 @@ export const en = {
       'Daraja shares general information, not personal medical advice. For care that fits you, visit a dental clinic.',
     disclaimerLink: 'Read our medical disclaimer',
   },
+  dentist: {
+    eyebrow: 'Dental care nearby',
+    title: 'Find a dentist near you',
+    lead:
+      'Explore dental clinics mapped in OpenStreetMap. Results are sorted by distance from your chosen point.',
+    locationPrivacy:
+      'Your location is used to find nearby clinics. We round the point to about 1 km before sending it to OpenStreetMap’s Overpass service; nothing is stored.',
+    useMyLocation: 'Use my location',
+    yourLocation: 'Your location',
+    locationRequesting: 'Asking your browser for your location…',
+    locationUnsupported:
+      'This browser cannot share your location. Choose a county below instead.',
+    locationDenied:
+      'Location permission was denied. Choose a county below instead.',
+    locationUnavailable:
+      'Your location is unavailable right now. Choose a county below instead.',
+    locationTimeout:
+      'The location request timed out. Choose a county below instead.',
+    countyLabel: 'County',
+    countyPlaceholder: 'Choose a county',
+    radiusLabel: 'Search radius',
+    radiusOptions: { 8: '8 km', 15: '15 km', 30: '30 km' },
+    chooseCountyHint:
+      'Choose a county, widen the radius, or share your location to search mapped clinics.',
+    searching: 'Searching OpenStreetMap…',
+    resultsOne: '{count} dental clinic found within {radius} km of {place}.',
+    resultsMany: '{count} dental clinics found within {radius} km of {place}.',
+    emptyTitle: 'No mapped clinics found nearby',
+    emptyBody:
+      'OpenStreetMap coverage is incomplete in some areas. Try a wider radius or a nearby county. This result does not mean there are no dentists in the area.',
+    emptyFilter: 'No clinics match this ownership filter.',
+    errorTitle: 'Clinic search could not finish',
+    errorUnavailable:
+      'OpenStreetMap did not return clinic results. Check your connection and try again.',
+    errorRateLimit:
+      'OpenStreetMap is receiving many searches right now. Wait a little before trying again.',
+    errorTimeout:
+      'The search took too long to answer. Wait a moment, then try again.',
+    retry: 'Try again',
+    filterLabel: 'Filter clinics by ownership',
+    filters: {
+      all: 'All',
+      public: 'Public',
+      private: 'Private',
+      community: 'Faith-based / community',
+      unlisted: 'Not listed',
+    },
+    ownership: {
+      public: 'Public',
+      private: 'Private',
+      community: 'Faith-based / community',
+      unlisted: 'Ownership not listed',
+    },
+    filterCount: '{label} ({count})',
+    clinicNameMissing: 'Dental clinic (name not listed)',
+    distanceUnit: 'km',
+    addressLabel: 'Address',
+    hoursLabel: 'Opening hours',
+    call: 'Call',
+    website: 'Website',
+    directions: 'Get directions',
+    clinicListTitle: 'Nearby clinics',
+    mapLabel: 'Map of nearby dental clinics',
+    mapAlternative:
+      'The nearby clinics list provides the same clinic information in text.',
+    mapContributors: 'contributors',
+    osmReminder:
+      'Clinic details are added by OpenStreetMap volunteers. Call to confirm hours and services before travelling.',
+    emergencyTitle: 'When to get urgent help',
+    emergencyBody:
+      'For severe facial swelling, trouble breathing or swallowing, or bleeding that will not stop, go to the nearest hospital or call 999 or 112.',
+  },
   placeholder: {
     badge: 'Under construction',
     body: 'This page is part of the DARAJA roadmap and arrives in an upcoming stage. In the meantime, you can visit the design system or head back home.',

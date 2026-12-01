@@ -1,19 +1,11 @@
-// src/components/DentistMap.tsx — the map.
-//
-// Plain Leaflet inside React: React decides where the map mounts and what
-// markers it holds; Leaflet owns everything inside the box. Tiles come
-// from OpenStreetMap — no key, no billing.
-
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import markerIcon from 'leaflet/dist/images/marker-icon.png'
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png'
 import markerShadow from 'leaflet/dist/images/marker-shadow.png'
-import type { Dentist } from '../lib/dentists'
+import type { Dentist } from '@/lib/dentists'
 
-// Bundlers hide Leaflet's default pin images, so we import them ourselves
-// and Vite serves them from our own site (no third-party CDN needed).
 const pin = L.icon({
   iconUrl: markerIcon,
   iconRetinaUrl: markerIcon2x,
@@ -26,96 +18,110 @@ const pin = L.icon({
 
 interface DentistMapProps {
   center: { lat: number; lon: number }
+  centerLabel: string
   dentists: Dentist[]
   selectedId: string | null
-  onSelect?: (id: string) => void
+  mapLabel: string
+  unnamedClinicLabel: string
+  contributorsLabel: string
+  onSelect: (id: string) => void
 }
 
 export default function DentistMap({
   center,
+  centerLabel,
   dentists,
   selectedId,
+  mapLabel,
+  unnamedClinicLabel,
+  contributorsLabel,
   onSelect,
 }: DentistMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
   const markersRef = useRef<L.LayerGroup | null>(null)
+  const attributionRef = useRef<string | null>(null)
 
-  // The map is created exactly once, when the container first appears.
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return
-    const map = L.map(containerRef.current).setView([center.lat, center.lon], 12)
+    const map = L.map(containerRef.current, { zoomControl: true }).setView(
+      [center.lat, center.lon],
+      12,
+    )
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
     }).addTo(map)
     markersRef.current = L.layerGroup().addTo(map)
     mapRef.current = map
+
     return () => {
       map.remove()
       mapRef.current = null
       markersRef.current = null
     }
+    // The map instance belongs to this container for its whole lifetime.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // New search: redraw the centre dot and every pin, then move the map.
   useEffect(() => {
     const map = mapRef.current
     const markers = markersRef.current
     if (!map || !markers) return
+    if (attributionRef.current) {
+      map.attributionControl.removeAttribution(attributionRef.current)
+    }
+    const translatedAttribution = contributorsLabel
+    map.attributionControl.addAttribution(translatedAttribution)
+    attributionRef.current = translatedAttribution
     markers.clearLayers()
 
+    const centerPopup = document.createElement('span')
+    centerPopup.textContent = centerLabel
     L.circleMarker([center.lat, center.lon], {
       radius: 8,
-      color: '#1d4ed8',
-      fillColor: '#3b82f6',
-      fillOpacity: 0.9,
+      color: '#0A4969',
+      fillColor: '#0A4969',
+      fillOpacity: 0.95,
       weight: 2,
     })
       .addTo(markers)
-      .bindPopup('Search centre')
+      .bindPopup(centerPopup)
 
     for (const dentist of dentists) {
-      // Clinic names come from OpenStreetMap, which anyone can edit. Putting
-      // them in a text node (never an HTML string) means they can never run
-      // as code.
-      const label = document.createElement('strong')
-      label.textContent = dentist.name
-      L.marker([dentist.lat, dentist.lon], { icon: pin, title: dentist.name })
+      const clinicName = dentist.name?.trim() || unnamedClinicLabel
+      const popup = document.createElement('strong')
+      popup.textContent = clinicName
+      L.marker([dentist.lat, dentist.lon], { icon: pin, title: clinicName })
         .addTo(markers)
-        .bindPopup(label)
-        .on('click', () => onSelect?.(dentist.id))
+        .bindPopup(popup)
+        .on('click', () => onSelect(dentist.id))
     }
 
     if (dentists.length > 0) {
       const points: L.LatLngTuple[] = [
         [center.lat, center.lon],
-        ...dentists.map((d): L.LatLngTuple => [d.lat, d.lon]),
+        ...dentists.map((dentist): L.LatLngTuple => [dentist.lat, dentist.lon]),
       ]
-      map.fitBounds(L.latLngBounds(points), { padding: [30, 30], maxZoom: 15 })
+      map.fitBounds(L.latLngBounds(points), { padding: [28, 28], maxZoom: 15 })
     } else {
       map.setView([center.lat, center.lon], 12)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dentists, center])
+  }, [center, centerLabel, contributorsLabel, dentists, onSelect, unnamedClinicLabel])
 
-  // Selecting a clinic in the list flies the map to its pin.
   useEffect(() => {
     if (!selectedId || !mapRef.current) return
-    const dentist = dentists.find((d) => d.id === selectedId)
+    const dentist = dentists.find((clinic) => clinic.id === selectedId)
     if (dentist) mapRef.current.flyTo([dentist.lat, dentist.lon], 15)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedId])
+  }, [dentists, selectedId])
 
   return (
     <div
       ref={containerRef}
       role="region"
-      aria-label="Map of dental clinics"
-      className="isolate h-80 w-full rounded-xl border border-slate-200"
+      aria-label={mapLabel}
+      className="relative z-0 isolate h-80 w-full rounded-2xl ring-1 ring-line"
     />
   )
-
 }
