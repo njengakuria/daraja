@@ -1,4 +1,4 @@
-// src/components/DentistMap.tsx — Stage 10.1: the map.
+// src/components/DentistMap.tsx — the map.
 //
 // Plain Leaflet inside React: React decides where the map mounts and what
 // markers it holds; Leaflet owns everything inside the box. Tiles come
@@ -7,14 +7,17 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import markerIcon from 'leaflet/dist/images/marker-icon.png'
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png'
+import markerShadow from 'leaflet/dist/images/marker-shadow.png'
 import type { Dentist } from '../lib/dentists'
 
-// Bundlers hide Leaflet's default pin images, so we point straight at the
-// published copies — the classic Leaflet + Vite fix.
+// Bundlers hide Leaflet's default pin images, so we import them ourselves
+// and Vite serves them from our own site (no third-party CDN needed).
 const pin = L.icon({
-  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+  iconUrl: markerIcon,
+  iconRetinaUrl: markerIcon2x,
+  shadowUrl: markerShadow,
   iconSize: [25, 41],
   iconAnchor: [12, 41],
   popupAnchor: [1, -34],
@@ -57,10 +60,11 @@ export default function DentistMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // New search results: redraw the "you are here" dot and every clinic pin.
+  // New search: redraw the centre dot and every pin, then move the map.
   useEffect(() => {
+    const map = mapRef.current
     const markers = markersRef.current
-    if (!markers) return
+    if (!map || !markers) return
     markers.clearLayers()
 
     L.circleMarker([center.lat, center.lon], {
@@ -71,13 +75,28 @@ export default function DentistMap({
       weight: 2,
     })
       .addTo(markers)
-      .bindPopup('You are here')
+      .bindPopup('Search centre')
 
     for (const dentist of dentists) {
-      L.marker([dentist.lat, dentist.lon], { icon: pin })
+      // Clinic names come from OpenStreetMap, which anyone can edit. Putting
+      // them in a text node (never an HTML string) means they can never run
+      // as code.
+      const label = document.createElement('strong')
+      label.textContent = dentist.name
+      L.marker([dentist.lat, dentist.lon], { icon: pin, title: dentist.name })
         .addTo(markers)
-        .bindPopup(`<strong>${dentist.name}</strong>`)
+        .bindPopup(label)
         .on('click', () => onSelect?.(dentist.id))
+    }
+
+    if (dentists.length > 0) {
+      const points: L.LatLngTuple[] = [
+        [center.lat, center.lon],
+        ...dentists.map((d): L.LatLngTuple => [d.lat, d.lon]),
+      ]
+      map.fitBounds(L.latLngBounds(points), { padding: [30, 30], maxZoom: 15 })
+    } else {
+      map.setView([center.lat, center.lon], 12)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dentists, center])
@@ -93,7 +112,10 @@ export default function DentistMap({
   return (
     <div
       ref={containerRef}
-      className="h-80 w-full rounded-xl border border-slate-200"
+      role="region"
+      aria-label="Map of dental clinics"
+      className="isolate h-80 w-full rounded-xl border border-slate-200"
     />
   )
+
 }

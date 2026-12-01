@@ -4,6 +4,7 @@ import { PlaceholderPage } from '@/components/PlaceholderPage'
 import { SiteLayout } from '@/components/SiteLayout'
 import { LanguageProvider, useI18n } from '@/i18n/LanguageContext'
 import AskPage from '@/pages/AskPage'
+import DentistPage from '@/pages/DentistPage'
 import DesignSystemPage from '@/pages/DesignSystemPage'
 import GuideArticlePage from '@/pages/GuideArticlePage'
 import HomePage from '@/pages/HomePage'
@@ -36,7 +37,7 @@ function AppRoutes() {
         <Route path="learn" element={<LearnPage />} />
         <Route path="learn/:slug" element={<GuideArticlePage />} />
         <Route path="ask" element={<AskPage />} />
-        <Route path="find-a-dentist" element={<PlaceholderPage title={dict.pages.find} />} />
+        <Route path="find-a-dentist" element={<DentistPage />} />
         <Route path="about" element={<PlaceholderPage title={dict.pages.about} />} />
         <Route path="faqs" element={<PlaceholderPage title={dict.pages.faqs} />} />
         <Route path="contact" element={<PlaceholderPage title={dict.pages.contact} />} />
