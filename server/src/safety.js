@@ -1,3 +1,4 @@
+// TODO(owner: qualified dentist must review before public launch): escalation wording and these phrases.
 // Server-side mirror of src/lib/safety.ts. Keep the two lists identical —
 // the browser check is convenience; this one is the backstop that cannot
 // be bypassed, because it runs before any answer is produced.
@@ -46,22 +47,31 @@ const EMERGENCY_PHRASES = [
   'sijawezi kupumua',
   'kupumua kwa shida',
   'napata shida kupumua',
+  'nashindwa kupumua',
+  'napumua kwa shida',
   'siwezi kumeza',
   'hawezi kumeza',
   'kumeza kwa shida',
   'napata shida kumeza',
+  'nashindwa kumeza',
   'uvimbe unaenea',
   'uvimbe unasambaa',
   'uso umevimba',
   'shingo imevimba',
   'jicho limevimba',
+  'uvimbe unaenea usoni',
+  'uvimbe unaenea shingoni',
   'damu haiishi',
   'damu isiyoisha',
   'damu inavuja sana',
   'inavuja damu sana',
+  'damu haikomi',
+  'kutokwa damu kusikokoma',
   'homa na uvimbe',
   'limepigwa nje',
   'pigwa nje',
+  'jino la kudumu limetoka',
+  'jino limengoka',
   'ni dharura',
   'dharura',
   '999',
@@ -72,8 +82,8 @@ const EMERGENCY_PHRASES = [
 // normally shows its own bilingual emergency card before this server is
 // ever reached — this text is the backstop for direct API calls.
 export const EMERGENCY_REPLIES = {
-  en: 'This sounds like it could be serious. Please call 999 or 112 now, or get to the nearest hospital. Do not wait for an online reply. Daraja is an education service and cannot help in an emergency.',
-  sw: 'Hii inaweza kuwa dharura. Tafadhali piga simu 999 au 112 sasa, au nenda hospitalini iliyo karibu nawe. Usisubiri jibu mtandaoni. Daraja ni huduma ya elimu na haiwezi kusaidia katika dharura.',
+  en: 'This may need urgent care now. For trouble breathing or swallowing, or rapidly spreading face or neck swelling, go to the nearest hospital or call 999 or 112. For uncontrolled bleeding, a knocked-out permanent tooth or severe pain, seek urgent dental care now. Do not wait for an online reply.',
+  sw: 'Huenda unahitaji huduma ya haraka sasa. Ukipata shida kupumua au kumeza, au uvimbe wa uso au shingo unaosambaa haraka, nenda hospitali iliyo karibu au piga 999 au 112. Damu isiyokoma, jino la kudumu lililotoka au maumivu makali yanahitaji huduma ya haraka ya meno sasa. Usisubiri jibu la mtandaoni.',
 }
 
 export function detectEmergency(text) {

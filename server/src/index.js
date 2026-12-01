@@ -18,7 +18,7 @@
 import 'dotenv/config'
 import cors from 'cors'
 import express from 'express'
-import { askGemini } from './gemini.js'
+import { generateAnswer } from './provider.js'
 import { detectEmergency, EMERGENCY_REPLIES } from './safety.js'
 import { retrieveContext, buildContextBlock } from './retrieval.js'
 
@@ -38,11 +38,47 @@ app.use(cors({ origin: allowedOrigins }))
 // abuse.
 app.use(express.json({ limit: '10kb' }))
 
+const MAX_HISTORY_MESSAGES = 6
+const MAX_HISTORY_MESSAGE_CHARS = 1500
+const MAX_HISTORY_CHARS = 1500
+
+function validateHistory(value) {
+  if (value === undefined) return []
+  if (!Array.isArray(value)) return null
+
+  const history = []
+  for (const item of value) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return null
+    const keys = Object.keys(item)
+    if (keys.length !== 2 || !keys.includes('role') || !keys.includes('text')) return null
+    if ((item.role !== 'user' && item.role !== 'assistant') || typeof item.text !== 'string') return null
+    const text = item.text.trim()
+    if (!text) return null
+    history.push({ role: item.role, text: text.slice(0, MAX_HISTORY_MESSAGE_CHARS) })
+  }
+
+  const recent = history.slice(-MAX_HISTORY_MESSAGES)
+  while (recent.length > 0 && recent.reduce((total, message) => total + message.text.length, 0) > MAX_HISTORY_CHARS) {
+    recent.shift()
+  }
+  return recent
+}
+
 // A tiny in-memory rate limiter: 10 questions per minute per IP.
 // Free tiers are killed by abuse, not by honest visitors.
 const WINDOW_MS = 60_000
 const MAX_PER_WINDOW = 10
 const hits = new Map()
+
+const cleanupRateLimits = setInterval(() => {
+  const now = Date.now()
+  for (const [ip, times] of hits) {
+    const recent = times.filter((time) => now - time < WINDOW_MS)
+    if (recent.length) hits.set(ip, recent)
+    else hits.delete(ip)
+  }
+}, WINDOW_MS)
+cleanupRateLimits.unref?.()
 
 function rateLimit(request, response, next) {
   const key = request.ip ?? 'unknown'
@@ -70,20 +106,27 @@ app.post('/api/ask', rateLimit, async (request, response) => {
     typeof request.body?.question === 'string'
       ? request.body.question.trim()
       : ''
-  const language = request.body?.language === 'sw' ? 'sw' : 'en'
+  const language = request.body?.language
 
   if (!question) {
     return response.status(400).json({ error: 'empty_question' })
   }
-  if (question.length > 500) {
+  if (question.length > 600) {
     return response.status(400).json({ error: 'question_too_long' })
+  }
+  if (language !== 'en' && language !== 'sw') {
+    return response.status(400).json({ error: 'invalid_language' })
+  }
+  const history = validateHistory(request.body?.history)
+  if (!history) {
+    return response.status(400).json({ error: 'invalid_history' })
   }
 
   // 2. The safety check, again, on the server. Two independent checks are
   //    safer than one — this backstop covers direct API calls and any
   //    browser whose JavaScript check failed.
   if (detectEmergency(question)) {
-    return response.json({ answer: EMERGENCY_REPLIES[language] })
+    return response.json({ answer: EMERGENCY_REPLIES[language], sources: [] })
   }
 
   // 3. Ground the answer: pull the closest reviewed guide passages out of
@@ -112,22 +155,21 @@ app.post('/api/ask', rateLimit, async (request, response) => {
     console.log(
       `[ask] grounded with ${relevant.length} guide chunk(s) from ${sources.length} guide(s)`,
     )
-  } catch (error) {
+  } catch {
     console.error(
-      '[ask] retrieval failed — answering without guide context:',
-      error.message,
+      '[ask] retrieval failed — answering without guide context',
     )
   }
 
   // 4. A real answer, or an honest failure — never a made-up reply.
   try {
-    const text = await askGemini({ question, language, context })
+    const text = await generateAnswer({ question, history, language, context })
     if (!text) {
       return response.status(503).json({ error: 'ai_unavailable' })
     }
     return response.json({ answer: text, sources })
-  } catch (error) {
-    console.error('[ask] unexpected failure:', error)
+  } catch {
+    console.error('[ask] unexpected failure while producing a response')
     return response.status(503).json({ error: 'ai_unavailable' })
   }
 })

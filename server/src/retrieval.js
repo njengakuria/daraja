@@ -16,7 +16,11 @@ let pool;
 function getPool() {
   if (!pool) {
     if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is missing — check server/.env');
-    pool = new Pool({ connectionString: process.env.DATABASE_URL });
+    pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      connectionTimeoutMillis: 5_000,
+      query_timeout: 5_000,
+    });
   }
   return pool;
 }
@@ -24,16 +28,20 @@ function getPool() {
 async function embedQuery(text) {
   if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is missing — check server/.env');
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${EMBED_MODEL}:embedContent?key=${process.env.GEMINI_API_KEY}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${EMBED_MODEL}:embedContent`,
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': process.env.GEMINI_API_KEY,
+      },
       body: JSON.stringify({
         model: `models/${EMBED_MODEL}`,
         taskType: 'RETRIEVAL_QUERY',
         outputDimensionality: DIMENSIONS,
         content: { parts: [{ text }] },
       }),
+      signal: AbortSignal.timeout(8_000),
     }
   );
   if (!res.ok) {
@@ -88,8 +96,7 @@ if (process.argv[2]) {
   const question = process.argv.slice(2).join(' ');
   try {
     const { relevant, bestDistance } = await retrieveContext(question);
-    console.log(`retrieval: question → "${question}"`);
-    console.log(`retrieval: best distance ${bestDistance?.toFixed(3) ?? 'n/a'} (lower = closer; cutoff ${MAX_DISTANCE})`);
+    console.log(`retrieval: query complete; best distance ${bestDistance?.toFixed(3) ?? 'n/a'} (lower = closer; cutoff ${MAX_DISTANCE})`);
     if (relevant.length === 0) {
       console.log('retrieval: NO relevant chunks above the cutoff — this question would be answered without guide context');
     } else {

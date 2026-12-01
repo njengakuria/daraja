@@ -1,3 +1,4 @@
+// TODO(owner: qualified dentist must review before public launch): escalation wording and these phrases.
 // Emergency phrase detection — Daraja's first line of medical safety.
 //
 // This is deliberately simple and honest: a fixed list of bilingual phrases
@@ -12,6 +13,8 @@
 //  - ordinary pain words like "hurts" or plain "damu" (blood) are NOT here
 //    on purpose — gums that bleed a little when brushing are common and are
 //    NOT an emergency. Over-triggers are acceptable; misses are not.
+
+export const EMERGENCY_NUMBERS = ['999', '112'] as const
 
 const EMERGENCY_PHRASES = [
   // Breathing — English
@@ -72,12 +75,15 @@ const EMERGENCY_PHRASES = [
   'sijawezi kupumua',
   'kupumua kwa shida',
   'napata shida kupumua',
+  'nashindwa kupumua',
+  'napumua kwa shida',
 
   // Swallowing — Kiswahili
   'siwezi kumeza',
   'hawezi kumeza',
   'kumeza kwa shida',
   'napata shida kumeza',
+  'nashindwa kumeza',
 
   // Spreading swelling — Kiswahili
   'uvimbe unaenea',
@@ -85,12 +91,16 @@ const EMERGENCY_PHRASES = [
   'uso umevimba',
   'shingo imevimba',
   'jicho limevimba',
+  'uvimbe unaenea usoni',
+  'uvimbe unaenea shingoni',
 
   // Bleeding that will not stop — Kiswahili
   'damu haiishi',
   'damu isiyoisha',
   'damu inavuja sana',
   'inavuja damu sana',
+  'damu haikomi',
+  'kutokwa damu kusikokoma',
 
   // Fever with swelling — Kiswahili
   'homa na uvimbe',
@@ -98,6 +108,8 @@ const EMERGENCY_PHRASES = [
   // A knocked-out tooth — Kiswahili
   'limepigwa nje',
   'pigwa nje',
+  'jino la kudumu limetoka',
+  'jino limengoka',
 
   // The user is asking about emergencies directly — Kiswahili
   'ni dharura',
